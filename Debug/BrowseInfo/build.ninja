@@ -1,0 +1,226 @@
+##IAR Ninja build file
+
+
+#Rules
+rule COMPILER_XCL
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\XclFileGenerator.exe $xclcommand -f "$rspfile_name"
+  description = IAR_NEW_TOOL+++COMPILER_XCL+++$in+++C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\XclFileGenerator.exe $flags
+  rspfile = $rspfile_name
+  rspfile_content = $flags
+
+rule INDEXER
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\SourceIndexer.exe $flags
+  depfile = $out.dep
+  description = IAR_NEW_TOOL+++INDEXER+++$out+++C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\SourceIndexer.exe $flags
+
+rule MAKEBROWSE
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\makeBrowseData.exe $flags
+  description = IAR_NEW_TOOL+++MAKEBROWSE+++$out+++C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\makeBrowseData.exe $flags
+
+rule PDBLINK
+  command = C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\PbdLink.exe $flags
+  description = IAR_NEW_TOOL+++PDBLINK+++$out+++C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\common\bin\PbdLink.exe $flags
+
+
+
+#Build steps
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\adc.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\adc.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\app.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\app.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\bluetooth.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\bluetooth.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\buzzer.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\buzzer.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\dio.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\dio.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\door.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\door.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\fire.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\fire.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\flame.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\flame.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\i2c1.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\i2c1.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\lcd.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\lcd.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\led.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\led.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\lm35.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\lm35.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\main.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Project\main.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\protocol.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\protocol.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\relay.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\relay.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\startup_ewarm.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\startup_ewarm.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\systick.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\systick.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.xcl : COMPILER_XCL 
+  xclcommand = -source_file "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\uart1.c" -xcl_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.xcl" -macro_file "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.tmp" -icc_path "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\bin\iccarm.exe"
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\uart1.c" -o "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\Obj\\" --no_cse --no_unroll --no_inline --no_code_motion --no_tbaa --no_clustering --no_scheduling --debug --endian=little --cpu=Cortex-M4 -e --fpu=VFPv4_sp --dlib_config "C$:\Program$ Files\IAR$ Systems\Embedded$ Workbench$ 9.0\arm\inc\c\DLib_Config_Normal.h" --preinclude "D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\tm4c123gh6pm.h" -Ol --predef_macros "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.tmp"
+  rspfile_name = D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.xcl.rsp
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\adc.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\app.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\bluetooth.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\buzzer.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\dio.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\door.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\fire.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\flame.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\i2c1.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\lcd.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\led.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\lm35.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\main.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\protocol.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\relay.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\startup_ewarm.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\systick.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.pbi : INDEXER D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.xcl |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Home_Appliances_Firmware\uart1.c
+  flags = "-out=D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.pbi" -f "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.xcl"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT.pbw : MAKEBROWSE D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT.pbd
+  flags = "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT.pbd" -output "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT.pbw"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part0.pbi : PDBLINK D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.pbi |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.pbi
+  flags = -M "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part0.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\adc.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\app.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\bluetooth.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\buzzer.pbi"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part1.pbi : PDBLINK D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.pbi |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.pbi
+  flags = -M "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part1.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\dio.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\door.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\fire.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\flame.pbi"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part2.pbi : PDBLINK D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.pbi |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.pbi
+  flags = -M "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part2.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\i2c1.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lcd.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\led.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\lm35.pbi"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part3.pbi : PDBLINK D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.pbi |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.pbi
+  flags = -M "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part3.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\main.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\protocol.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\relay.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\startup_ewarm.pbi"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part4.pbi : PDBLINK D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.pbi |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.pbi
+  flags = -M "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part4.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\systick.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\uart1.pbi"
+
+build D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT.pbd : PDBLINK D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part0.pbi |  $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part1.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part2.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part3.pbi $
+D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part4.pbi
+  flags = -M "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT.pbd" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part0.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part1.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part2.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part3.pbi" "D$:\Omar\ASU\Sem$ 5\EMB\Project\Debug\BrowseInfo\THE_EMBEDDED_PROJECT_part4.pbi"
+
