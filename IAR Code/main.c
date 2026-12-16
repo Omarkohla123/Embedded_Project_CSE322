@@ -1,8 +1,9 @@
 /******************************************************************************
  * File: main.c
  * Project: Home Appliances Control (CSE322 Fall 2026)
- * Description: Bluetooth-controlled lamp and plug, door status, room
- *              temperature with limit alarm, flame alarm and LCD.
+ * Description: Bluetooth-controlled lamp (OFF / ON / AUTO from the LDR) and
+ *              plug, door status, room temperature with limit alarm, flame
+ *              alarm and LCD.
  *              Interrupts collect the events, the main loop handles them:
  *                UART1_Handler     -> received bytes into a ring buffer
  *                GPIOPortA_Handler -> the door moved (edge on PA4)
@@ -13,16 +14,17 @@
  * Pin map:
  *   PA2 -> Lamp relay IN        PA3 -> Plug relay IN
  *   PA4 <- Door reed switch (other wire to GND, internal pull-up)
- *   PE3 <- LM35 OUT (AIN0)
+ *   PE3 <- LM35 OUT (AIN0)      PE2 <- LDR module AO (AIN1)
  *   PB0 <- HC-05 TXD (U1Rx)     PB1 -> HC-05 RXD (U1Tx)
  *   PA6 -> LCD SCL (I2C1)       PA7 <> LCD SDA (I2C1)
  *   PE4 -> Red LED              PE5 -> Blue LED
  *   PB4 -> Buzzer               PA5 <- Flame sensor DO
  *
- * Protocol: ASCII lines ending in '\n', 9600 baud
- *   App -> Board : LAMP:1/0  PLUG:1/0  LIMIT:n  STATUS?  EVACUATED
+ * Phone app protocol: ASCII lines ending in '\n', 9600 baud (HC-05)
+ *   App -> Board : LAMP:1 (on)  LAMP:0 (off)  LAMP:AUTO (follows the LDR)
+ *                  PLUG:1/0  LIMIT:n  STATUS?  EVACUATED
  *   Board -> App : TEMP:27.5  DOOR:OPEN/CLOSED  ALARM:1/0  ACK:<command>
- *                  Flame detected
+ *                  Flame detected  (repeated every second until EVACUATED)
  ******************************************************************************/
 
 #include <stdint.h>
@@ -39,19 +41,13 @@
 #include "flame.h"
 #include "lcd.h"
 #include "fire.h"
+#include "ldr.h"
+#include "lamp.h"
 
-/* Normal: line 1 temperature, line 2 door. Fire alarm: EVACUATE warning. */
+/* Line 1: temperature in whole degrees, line 2: door state */
 static void ShowLcd(int16_t t)
 {
     char text[24];
-
-    if (Fire_IsActive())
-    {
-        LCD_PrintLine(0, "!! EVACUATE !!");
-        LCD_PrintLine(1, "Flame detected!");
-        return;
-    }
-
     sprintf(text, "Temperature:%d C", (t + 5) / 10);
     LCD_PrintLine(0, text);
     LCD_PrintLine(1, Door_GetState() == DOOR_OPEN ? "Door: Open" : "Door: Closed");
@@ -60,6 +56,7 @@ static void ShowLcd(int16_t t)
 int main(void)
 {
     char line[BT_LINE_MAX];
+    char ack[BT_LINE_MAX + 8];
 
     /* 1. Initialize drivers */
     SysTick_Init();
@@ -72,6 +69,8 @@ int main(void)
     Flame_Init();
     LCD_Init();
     Fire_Init();                        /* blue LED ON */
+    LDR_Init();
+    Lamp_Init();                        /* lamp OFF */
     __asm("  CPSIE I");                 /* Global interrupt enable */
 
     /* 2. Initialize the application and tell the phone the door state */
@@ -81,7 +80,7 @@ int main(void)
     /* 3. Handle the events the interrupts collected */
     while (1)
     {
-        /* A command line arrived? (bytes stored by UART1_Handler) */
+        /* A command line arrived from the phone? (bytes stored by UART1_Handler) */
         if (BT_ReadLine(line))
         {
             if (strcmp(line, "EVACUATED") == 0)
@@ -89,9 +88,14 @@ int main(void)
                 Fire_Evacuate(Millis());
                 BT_SendLine("ACK:EVACUATED");
             }
+            else if (Lamp_HandleLine(line))     /* LAMP:1, LAMP:0, LAMP:AUTO */
+            {
+                sprintf(ack, "ACK:%s", line);
+                BT_SendLine(ack);
+            }
             else
             {
-                App_HandleLine(line);
+                App_HandleLine(line);           /* PLUG, LIMIT, STATUS? */
             }
         }
 
@@ -113,6 +117,7 @@ int main(void)
             int16_t temp = LM35_ReadTenths();
             App_OnTemperature(temp);
             ShowLcd(temp);
+            Lamp_Update();                      /* AUTO mode follows the LDR */
             if (Fire_IsActive())
             {
                 BT_SendLine("Flame detected");
