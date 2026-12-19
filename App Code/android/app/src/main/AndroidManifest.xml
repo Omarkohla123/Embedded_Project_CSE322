@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="embedded_code"
+        android:label="Embedded App"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

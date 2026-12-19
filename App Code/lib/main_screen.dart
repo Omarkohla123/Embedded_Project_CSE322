@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:bluetooth_serial_next/bluetooth_serial_next.dart';
 import 'package:material_ui/material_ui.dart';
 
+enum LampMode { off, auto, on }
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.characterAsset});
 
@@ -31,7 +33,7 @@ class _HomePageState extends State<HomePage> {
   StreamSubscription<String>? sub;
 
   bool connected = false;
-  bool lamp = false;
+  LampMode lampMode = LampMode.off;
   bool plug = false;
   bool? doorOpen;
   bool temp_alarm = false;
@@ -108,6 +110,14 @@ class _HomePageState extends State<HomePage> {
     port?.writeText('$text\n');
   }
 
+  void setLampMode(LampMode mode) {
+    send(switch (mode) {
+      LampMode.off => 'LAMP:0',
+      LampMode.auto => 'LAMP:AUTO',
+      LampMode.on => 'LAMP:1',
+    });
+  }
+
   Future<void> showLimitDialog() async {
     int tempLimit = limit;
     final newLimit = await showDialog<int>(
@@ -173,7 +183,11 @@ class _HomePageState extends State<HomePage> {
           temp = val;
           break;
         case 'LAMP':
-          lamp = val == '1';
+          if (val == 'AUTO') {
+            lampMode = LampMode.auto;
+          } else {
+            lampMode = val == '1' ? LampMode.on : LampMode.off;
+          }
           break;
         case 'PLUG':
           plug = val == '1';
@@ -212,7 +226,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Home Control'),
+        title: const Text('Home Control',style:TextStyle(fontWeight: FontWeight.w700)),
+        centerTitle: true,
         actions: [
           Padding(
             padding: const EdgeInsets.all(8),
@@ -252,7 +267,7 @@ class _HomePageState extends State<HomePage> {
           Row(
             children: [
               Expanded(
-                child: Text('Temperature: $temp °C', style: const TextStyle(fontSize: 20,)),
+                child: Text('Temperature: $temp °C', style: const TextStyle(fontSize: 20,fontWeight: FontWeight.w500)),
               ),
               ElevatedButton(
                 onPressed: connected ? showLimitDialog : null,
@@ -266,15 +281,48 @@ class _HomePageState extends State<HomePage> {
             child: const Text('Reset Fire Alarm', style: TextStyle(color: Colors.red)),
           ),
           Divider(),
-          SwitchListTile(
-            title: const Text('Lamp'),
-            value: lamp,
-            onChanged: connected ? (v) => send('LAMP:${v ? 1 : 0}') : null,
+          ListTile(
+            title: Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Center(child: const Text('Lamp',style:TextStyle(fontWeight: FontWeight.w600))),
+            ),
+            subtitle: SegmentedButton<LampMode>(
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: const Color.fromARGB(255, 219, 221, 255)
+              ),
+              segments: const [
+                ButtonSegment(value: LampMode.off, label: Text('Off')),
+                ButtonSegment(value: LampMode.auto, label: Text('Auto')),
+                ButtonSegment(value: LampMode.on, label: Text('On')),
+              ],
+              showSelectedIcon: false,
+              selected: {lampMode},
+              onSelectionChanged: connected
+                  ? (selection) => setLampMode(selection.first)
+                  : null,
+              expandedInsets: EdgeInsets.zero,
+            ),
           ),
-          SwitchListTile(
-            title: const Text('Plug'),
-            value: plug,
-            onChanged: connected ? (v) => send('PLUG:${v ? 1 : 0}') : null,
+          ListTile(
+            title: Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Center(child: const Text('Plug',style:TextStyle(fontWeight: FontWeight.w600))),
+            ),
+            subtitle: SegmentedButton<bool>(
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: const Color.fromARGB(255, 219, 221, 255)
+              ),
+              segments: const [
+                ButtonSegment(value: false, label: Text('Off')),
+                ButtonSegment(value: true, label: Text('On')),
+              ],
+              selected: {plug},
+              showSelectedIcon: false,
+              onSelectionChanged: connected
+                  ? (selection) => send('PLUG:${selection.first ? 1 : 0}')
+                  : null,
+              expandedInsets: EdgeInsets.zero,
+            ),
           ),
           Divider(),
           Padding(
